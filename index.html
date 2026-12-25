@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YT Lite</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo"><span>▶</span> YT Lite</div>
+      <form id="search-form" role="search">
+        <input id="search-input" type="search" placeholder="Search YouTube  ( / )" autocomplete="off" />
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <nav>
+      <button data-view="home">Home</button>
+      <button data-view="history">History</button>
+      <button data-view="bookmarks">Bookmarks</button>
+      <button data-view="subscriptions">Subscriptions</button>
+      <button data-view="settings">Settings</button>
+    </nav>
+
+    <main>
+      <div id="setup" class="banner" hidden></div>
+
+      <div class="toolbar">
+        <h1 id="title"></h1>
+        <button id="refresh" hidden>Refresh</button>
+        <button id="clear-history" hidden>Clear history</button>
+      </div>
+      <p id="status" role="status"></p>
+
+      <section id="videos">
+        <div id="grid"></div>
+        <button id="more" hidden>Show more</button>
+      </section>
+
+      <section id="subscriptions" hidden>
+        <form id="sub-form" class="row">
+          <input id="sub-input" placeholder="Channel URL, @handle or UC… ID" autocomplete="off" required />
+          <button type="submit">Subscribe</button>
+        </form>
+        <ul id="sub-list"></ul>
+      </section>
+
+      <section id="settings" hidden>
+        <h2>System health</h2>
+        <ul id="health"></ul>
+        <button id="recheck" type="button">Check again</button>
+
+        <form id="settings-form">
+          <h2>Playback</h2>
+          <label>Max resolution
+            <select id="max-res">
+              <option value="720">720p</option>
+              <option value="1080">1080p</option>
+              <option value="1440">1440p</option>
+              <option value="2160">2160p</option>
+              <option value="best">Best</option>
+            </select>
+          </label>
+          <label>Extra mpv flags (one per line)
+            <textarea id="mpv-flags" rows="4" placeholder="--keep-open=yes" spellcheck="false"></textarea>
+          </label>
+          <h2>Binaries</h2>
+          <label>yt-dlp path <input id="ytdlp-path" placeholder="Empty = find in PATH" spellcheck="false" /></label>
+          <label>mpv path <input id="mpv-path" placeholder="Empty = find in PATH" spellcheck="false" /></label>
+          <button type="submit">Save settings</button>
+        </form>
+
+        <h2>Maintenance</h2>
+        <button id="update" type="button">Update yt-dlp</button>
+        <pre id="update-output" hidden></pre>
+      </section>
+    </main>
+
+    <div id="menu" role="menu" hidden></div>
+    <div id="toast" role="alert" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+native/target/
+YT-Lite-Embedded/
+*.exe
+*.dll
+*.zip
+*.log

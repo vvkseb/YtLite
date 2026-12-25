@@ -1,0 +1,88 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f0f0f;
+  --surface: #1c1c1c;
+  --hover: #2b2b2b;
+  --text: #f1f1f1;
+  --muted: #a5a5a5;
+  --accent: #ff3b3b;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); padding: 56px 0 0 180px; }
+
+header {
+  position: fixed; inset: 0 0 auto 0; height: 56px; z-index: 2;
+  display: flex; align-items: center; gap: 16px; padding: 0 16px; background: var(--bg);
+}
+.logo { width: 148px; font-weight: 700; font-size: 17px; white-space: nowrap; }
+.logo span { color: var(--accent); }
+#search-form { flex: 1; max-width: 620px; display: flex; margin: 0 auto; }
+#search-input { flex: 1; min-width: 0; border-radius: 20px 0 0 20px; }
+#search-form button { border-radius: 0 20px 20px 0; }
+
+nav { position: fixed; top: 56px; bottom: 0; left: 0; width: 180px; padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+nav button { text-align: left; background: none; }
+nav button.active { background: var(--hover); font-weight: 600; }
+
+main { padding: 8px 20px 40px; }
+.toolbar { display: flex; align-items: center; gap: 12px; }
+h1 { font-size: 20px; margin: 8px 0; flex: 1; }
+h2 { font-size: 15px; margin: 28px 0 10px; }
+#status { color: var(--muted); margin: 0 0 12px; }
+
+button, input, select, textarea {
+  font: inherit; color: inherit; background: var(--surface);
+  border: 1px solid #333; border-radius: 8px; padding: 7px 14px;
+}
+button { cursor: pointer; }
+button:hover { background: var(--hover); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid #3ea6ff; outline-offset: 1px; }
+
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px 16px; }
+/* Skip layout and paint for off-screen cards. */
+.card { content-visibility: auto; contain-intrinsic-size: auto 240px; min-width: 0; }
+.thumb {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 9;
+  padding: 0; border: 0; border-radius: 12px; overflow: hidden;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.badge { position: absolute; right: 6px; bottom: 6px; background: #000c; padding: 1px 5px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+.info { display: flex; gap: 4px; margin-top: 8px; }
+.info > div { flex: 1; min-width: 0; cursor: pointer; }
+.info h3 {
+  font-size: 14px; margin: 0 0 4px; overflow: hidden; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.info p { margin: 0; color: var(--muted); font-size: 12.5px; }
+.dots { align-self: flex-start; background: none; border: 0; padding: 0 8px; font-size: 18px; }
+#more { display: block; margin: 24px auto 0; }
+
+.row { display: flex; gap: 8px; max-width: 640px; }
+.row input { flex: 1; min-width: 0; }
+ul { list-style: none; padding: 0; max-width: 640px; }
+li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #262626; }
+li small { display: block; color: var(--muted); overflow-wrap: anywhere; }
+#health li { justify-content: flex-start; }
+#health strong { min-width: 80px; }
+.ok strong { color: #4ade80; }
+.bad strong { color: var(--accent); }
+
+#settings { max-width: 640px; }
+#settings label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+textarea { resize: vertical; font-family: ui-monospace, monospace; }
+pre { background: var(--surface); padding: 12px; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 300px; overflow: auto; }
+.banner { background: #3a2a0c; border: 1px solid #7a5a12; border-radius: 10px; padding: 12px 16px; margin-bottom: 12px; }
+.banner p { margin: 6px 0 0; }
+
+#menu { position: fixed; z-index: 3; min-width: 190px; background: var(--surface); border: 1px solid #333; border-radius: 10px; padding: 4px; box-shadow: 0 8px 30px #000a; }
+#menu button { display: block; width: 100%; text-align: left; border: 0; }
+#toast { position: fixed; z-index: 4; bottom: 16px; right: 16px; max-width: 460px; background: #333; padding: 10px 16px; border-radius: 8px; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  body { padding-left: 0; }
+  .logo { display: none; }
+  nav { position: static; width: auto; flex-direction: row; overflow-x: auto; }
+}
